@@ -1,0 +1,27 @@
+[project]
+name = "robot-baron"
+version = "0.1.0"
+description = "A Catan player that means business"
+readme = "README.md"
+authors = [
+    { name = "Var-run", email = "99962766+Var-run@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "catanatron",
+]
+
+[project.scripts]
+robot-baron = "robot_baron.tournament:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+catanatron = { git = "https://github.com/bcollazo/catanatron", rev = "ecf931181b9a65bb4116a2153fb78c16f1438e00" }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
